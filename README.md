@@ -1,8 +1,23 @@
 # enso-brazil-crops
 
-Code and result tables for the manuscript *A strong El Niño and the world's soybean and maize supply: state-level risks to Brazilian harvests in 2026/27* (submitted to *Global Food Security*, 2026).
+Code, derived data and result tables for the manuscript *Climatic sensitivity of the soybean–maize double-cropping system in Brazil across successive crop phases* (Lledo dos Santos, Amaral, Porto, Poleto and Silva; submitted to *Field Crops Research*, 2026). Version v2.0.0 adds the system analysis in `sistema/`; the earlier analyses (v1.x) are kept below for reference.
 
-State yields of soybean and maize (IBGE, 1990–2025), production-weighted monthly climate over 237 one-degree cells (NASA POWER), the Oceanic Niño Index and USDA world-market data are combined to estimate the risk that the strong El Niño of 2026/27 poses to Brazilian harvests and to world supply. State-level ONI effects, strong-event composites at 2025 areas and leave-one-year-out models with and without in-season climate are compared. ENSO indicates where to monitor; the size of the loss is more closely related to March–May rainfall and late-season soil moisture in the second-crop maize area.
+## v2.0.0 — system analysis (`sistema/`)
+
+State yields of soybean (IBGE) and of first- and second-crop maize (CONAB) for 1990–2025 are related to daily rainfall, root-zone soil wetness and temperature (NASA POWER, 237 one-degree cells, production-weighted) in establishment, flowering and grain-filling windows placed with state sowing dates (CONAB stage calendars) and, for maize, thermal time. Rainfall and extreme degree days (>30 °C) enter the same regressions; intervals come from a moving-block bootstrap of harvest years with the state trends refitted in every replicate.
+
+| Script | What it does |
+|---|---|
+| `baixar_power_diario.py` | Downloads daily NASA POWER data for the climate cells (`dados/power_diario/`, not redistributed) and builds `dados/clima_diario_celulas.npz` |
+| `montar_fases.py` | Sowing dates, thermal time, crop windows, rain days at the soybean harvest and end of the rainy season → `dados/painel_fases*.csv` |
+| `analise_sistema.py` | Joint water + heat models, sowing-delay tests, matched second-crop × total maize comparison, sensitivity (detrending, sowing ±15 d, equal weights, fixed months, states), ENSO associations, out-of-sample skill |
+| `analise_triagem.py`, `analise_extra.py`, `t_only.py` | Checks added after internal review (subperiods, censoring of the end date, soybean–maize joint losses, temperature-only models) |
+| `estacao_chuvosa.py`, `fim_chuvas_sensibilidade.py` | Onset and end of the rainy season by anomalous accumulation (Liebmann et al., 2007) and sensitivity of the end-of-rains slope to its definition (Table S8) |
+| `hiper_e_figuras.py`, `tabelas.py` | Ridge-penalty sensitivity, Figs. 1–4 and the tables of the manuscript |
+
+Run the scripts from `sistema/` (paths are relative to it). `dados/` holds small public inputs and derived panels (CONAB extraction, municipal production weights, ONI, crop-phase panels); the daily climate files are not redistributed and are rebuilt by `baixar_power_diario.py`.
+
+## Earlier analyses (v1.x)
 
 ## Layout
 
@@ -22,7 +37,7 @@ State yields of soybean and maize (IBGE, 1990–2025), production-weighted month
 5. `scripts/modelos_v2.py` — leave-one-year-out models (trend, ridge, mixed, LightGBM, random forest, GP; ≈1 h) → `predicoes_LOYO_v2.csv`, `metricas_LOYO_v2.csv`.
 6. `scripts/analises_revisao_17-10.py` — revision analyses: all El Niño years, in-season rainfall by state, ONI ablation, permutation importance, bootstrap skill intervals, pooled regional regression, Table 1 in % (≈30 min) → `resultados/A_*`–`G_*`.
 7. `scripts/figuras_sa.py` — Figs. 1–5 (needs `dados/psd_subset.csv` and `dados/raw/municipios.geojson`).
-8. `scripts/build_gfs_docx.py`, `build_gfs_anon.py`, `build_cover_letter.py` — manuscript files (sources not included).
+8. `scripts/build_*.py` — manuscript builders (sources not included).
 
 Run the scripts from any working directory: every path is resolved relative to the script's own location (`os.path.dirname(__file__)`).
 
@@ -34,15 +49,15 @@ Raw input files are **not** redistributed in this repository; they are large and
 
 ## Citation
 
-See `CITATION.cff` (co-authors to be added). Licence: MIT.
+See `CITATION.cff`. Licence: MIT.
 
 ## Archive
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23461529.svg)](https://doi.org/10.5281/zenodo.23461529)
 
-Version v1.0.0: https://doi.org/10.5281/zenodo.23461530
+The DOI above always resolves to the latest version. Version v1.0.0: https://doi.org/10.5281/zenodo.23461530
 
-## Field Crops Research version (November 2026)
+## Phenological-window analysis (v1.1.0, November 2026)
 
 `scripts/fase_fenologica.py` (phenological windows, ENSO pathway, skill by predictor set, CONAB first/second-crop maize) and
 `scripts/fase_fenologica_b.py` (family-wise phase responses) read `dados_derivados/painel_uf_ano.csv` and `dados/conab/conab_*_uf_ano.csv`

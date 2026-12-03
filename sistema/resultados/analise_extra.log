@@ -1,0 +1,4 @@
+fim das chuvas (dias após 1/3) por estado: {'GO': {'mean': 52.0, 'std': 18.0}, 'MG': {'mean': 50.0, 'std': 21.0}, 'MS': {'mean': 86.0, 'std': 35.0}, 'MT': {'mean': 62.0, 'std': 15.0}, 'PR': {'mean': 94.0, 'std': 40.0}, 'SP': {'mean': 68.0, 'std': 31.0}}
+corr fim_chuvas × G_fill, P_fill, E_fill: {'fim_chuvas_z': 1.0, 'G_fill_z': 0.32, 'P_fill_z': 0.5, 'E_fill_z': -0.25}
+correlação anomalia soja × safrinha (mesma safra, 6 estados): -0.0 n = 205
+estado-anos com soja e safrinha < -10%: 8 de 205 ; anos: [2005, 2009, 2016, 2024]
